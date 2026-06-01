@@ -1,0 +1,22 @@
+CREATE TABLE expense (
+  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  amount REAL NOT NULL,
+  category TEXT NOT NULL,
+  dateEpochDays INTEGER NOT NULL,
+  note TEXT
+);
+
+selectAll:
+SELECT
+  id,
+  amount,
+  category,
+  dateEpochDays,
+  note
+FROM expense
+ORDER BY dateEpochDays DESC, id DESC;
+
+insertExpense:
+INSERT INTO expense(amount, category, dateEpochDays, note)
+VALUES (?, ?, ?, ?);
+
